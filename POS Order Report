@@ -1,0 +1,1511 @@
+<data>
+    <xpath expr="//t[@t-name='studio_report_document']" position="replace">
+        <t t-name="studio_report_document">
+            <t t-call="web.external_layout">
+                <style>
+                    /* Base styles for all layouts */
+                    table {
+                        width: 100% !important;
+                        margin-bottom: 1rem !important;
+                    }
+                    
+                    .text-purple {
+                        color: #441560 !important;
+                    }
+                    
+                    .text-gold {
+                        color: #B48A5F !important;
+                        font-weight: bold !important;
+                    }
+                    
+                    /* Default styles */
+                    .total-label {
+                        color: #441560;
+                        font-size: 15px;
+                        font-weight: 575;
+                        padding-right: 0;
+                        border: none;
+                    }
+                    
+                    .total-amount {
+                        color: #B48A5F;
+                        font-weight: bold;
+                        font-size: 17px;
+                        width: 120px;
+                        padding-left: 10px;
+                        border: none;
+                    }
+                    
+                    .amount-normal, .amount-zero {
+                        color: #B48A5F;  /* Gold for default */
+                    }
+                    
+                    .amount-credit {
+                        color: #28a745;
+                    }
+                    
+                    /* Header row slightly more padding */
+                    .main-product-table thead th {
+                        padding-top: 0.5rem !important;
+                        padding-bottom: 0.5rem !important;
+                        vertical-align: middle !important
+                    }
+                    
+                    .main-product-table tbody td {
+                        vertical-align: middle !important;
+                    }
+                    
+                    /* Payment table with tighter spacing */
+                    .payment-table th, .payment-table td {
+                        padding-top: 0.4rem !important;
+                        padding-bottom: 0.4rem !important;
+                        line-height: 1.2 !important;
+                    }
+                    
+                    /* Fixed column width for amounts */
+                    .payment-summary-table td:last-child {
+                        width: 120px !important;
+                    }
+                    
+                    /* Fix the layout spacing when using folder layout */
+                    .o_folder_title {
+                        margin-bottom: 35px !important;
+                    }
+                    
+                    /* Ensure the info block doesn't overlap with title */
+                    .row#informations {
+                        margin-top: 40px !important;
+                    }
+
+                    /* Fixes for different external layouts */
+                    .o_report_layout_standard .main-product-table,
+                    .o_report_layout_striped .main-product-table,
+                    .o_report_layout_bold .main-product-table,
+                    .o_report_layout_wave .main-product-table, {
+                        border-collapse: collapse !important;
+                    }
+                    
+                /* Fixes for Boxed Layout */
+                    /* Document title styling for Boxed layout */
+                    .o_report_layout_boxed .document-title {
+                        color: #441560 !important;
+                        font-size: 40px !important;
+                        font-weight: bold !important;
+                        margin-bottom: 20px !important;
+                    }
+                
+                /* Boxed Layout main-product-table fixes */    
+                    .o_report_layout_boxed .main-product-table,
+                    .o_report_layout_boxed .payment-table,
+                    .o_report_layout_boxed .payment-summary-table {
+                        margin-left: 0 !important;
+                        margin-right: 0 !important;
+                    }
+                    
+                    .o_report_layout_boxed .main-product-table {
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        overflow: hidden !important;
+                    }
+                    
+                    .o_report_layout_boxed .main-product-table th {
+                        background-color: #441560 !important;
+                        color: white !important;
+                        font-size: 15px !important;
+                        font-weight: bold !important;
+                        border: none !important;
+                    }
+                    
+                    .o_report_layout_boxed .main-product-table td {
+                        border: 1px solid #ddd !important;
+                    }
+                    
+                    .o_report_layout_boxed .main-product-table tr:nth-child(even) {
+                        background-color: #f9f9f9 !important;
+                    }
+
+                /* Payment table for boxed layout */
+                    .o_report_layout_boxed .payment-table th {
+                        background-color: #441560 !important;
+                        color: white !important;
+                        font-size: 15px !important;
+                        font-weight: bold !important;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        overflow: hidden !important;
+                    }
+                    
+                /* Payment section header */
+                    .o_report_layout_boxed .payment-header {
+                        text-align: center !important;
+                        color: #441560 !important;
+                        font-size: 30px !important;
+                        font-weight: bold !important;
+                        font-style: italic !important;
+                        margin-top: 1.5rem !important;
+                        margin-bottom: 1rem !important;
+                    }
+
+                    .o_report_layout_boxed .payment-summary-table {
+                        font-size: 12px !important;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        overflow: hidden !important;
+                        border: none !important;
+                    }
+                    
+                    .o_report_layout_boxed .total-row {
+                        background-color: #441560 !important;
+                    }
+                    
+                    .o_report_layout_boxed .total-row .total-label,
+                    .o_report_layout_boxed .total-row .total-amount {
+                        color: white !important;
+                        border: none !important;
+                    }
+                    
+                    .o_report_layout_boxed .total-row .amount-normal,
+                    .o_report_layout_boxed .total-row .amount-zero,
+                    .o_report_layout_boxed .total-row .amount-credit {
+                        color: white !important;  /* Override to white for boxed */
+                    }
+
+                    .o_report_layout_boxed .payment-history table {
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        overflow: hidden !important;
+                    }
+
+                    .o_report_layout_boxed .payment-history table {
+                        font-size: 12px !important;
+                    }
+                    .o_report_layout_boxed .payment-history table thead,
+                    .o_report_layout_boxed .payment-history table tr,
+                    .o_report_layout_boxed .payment-history table th {
+                        font-size: 12px !important;
+                    }
+                    .o_report_layout_boxed .payment-history th {
+                        background-color: #441560 !important;
+                        color: white !important;
+                        border: none !important;
+                    }
+
+                /* Bubble layout specific styling */
+                    /* Document title styling for bubble layout */
+                    .o_report_layout_bubble .document-title {
+                        color: #441560 !important;
+                        font-size: 40px !important;
+                        font-weight: bold !important;
+                        margin-bottom: 20px !important;
+                    }
+                    
+                    /* For bubble layout which might use a different structure */
+                    .o_report_layout_bubble .layout_document_title {
+                        text-align: right !important;
+                        white-space: nowrap !important;
+                    }
+                    
+                    /* Additional global styles for bubble layout */
+                    .o_report_layout_bubble {
+                        font-family: 'Lato', 'Helvetica', sans-serif !important;
+                    }
+                    
+                    .o_report_layout_bubble .document-info-bubble {
+                        display: flex !important;
+                        border: 1px solid #dee2e6 !important;
+                        border-radius: 8px !important;
+                        padding: 10px !important;
+                        margin-bottom: 20px !important;
+                    }
+                    
+                    .o_report_layout_bubble .document-info-bubble .info-item {
+                        flex: 1 !important;
+                        padding: 5px 10px !important;
+                    }
+                    
+                    .o_report_layout_bubble .document-info-bubble .info-label {
+                        color: #441560 !important;
+                        font-weight: bold !important;
+                    }
+                    
+                    .o_report_layout_bubble .document-info-bubble .info-value {
+                        color: #B48A5F !important;
+                    }
+                    
+                    .o_report_layout_bubble .main-product-table {
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        border-radius: 8px !important;
+                        overflow: hidden !important;
+                    }
+                    
+                    .o_report_layout_bubble .main-product-table th {
+                        background-color: #441560 !important;
+                        color: white !important;
+                        vertical-align: middle !important;
+                        font-size: 15px !important;
+                        font-weight: bold !important;
+                    }
+                    
+                    .o_report_layout_bubble .main-product-table tbody tr td {
+                        border-top: 1px solid #dee2e6 !important;
+                    }
+                   
+                    /* Totals section styling */
+                    .o_report_layout_bubble .main-total-table {
+                        margin-left: auto !important;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        overflow: hidden !important;
+                        border-radius: 8px !important;
+                        border: none !important;
+                    }
+                                        
+                    .o_report_layout_bubble .main-total-table tr:last-child td:first-child {
+                        border-bottom-left-radius: 8px !important;
+                    }
+                    
+                    .o_report_layout_bubble .main-total-table  tr:last-child td:last-child {
+                        border-bottom-right-radius: 8px !important;
+                    }
+                                    
+                    .o_report_layout_bubble .payment-summary-table {
+                        margin-left: auto !important;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        overflow: hidden !important;
+                        border-radius: 8px !important;
+                    }
+                    
+                    .o_report_layout_bubble .payment-summary-table tr:last-child td:first-child {
+                        border-bottom-left-radius: 8px !important;
+                    }
+
+                    .o_report_layout_bubble .payment-summary-table tr:last-child td:last-child {
+                        border-bottom-right-radius: 8px !important;
+                    }
+                    
+                    .o_report_layout_bubble .total-row .total-label,
+                    .o_report_layout_bubble .total-row .total-amount {
+                        color: white !important;
+                        border: none !important;
+                    }
+                    
+
+                    .o_report_layout_bubble .total-row td {
+                        background-color: #441560 !important;
+                        color: white !important;
+                    }
+
+                    .o_report_layout_bubble .total-row .amount-normal,
+                    .o_report_layout_bubble .total-row .amount-zero,
+                    .o_report_layout_bubble .total-row .amount-credit {
+                        color: white !important;
+                    }
+                    
+                    
+                    /* Payment section header */
+                    .o_report_layout_bubble .payment-header {
+                        text-align: center !important;
+                        color: #441560 !important;
+                        font-size: 30px !important;
+                        font-weight: bold !important;
+                        font-style: italic !important;
+                        margin-top: 1.5rem !important;
+                        margin-bottom: 1rem !important;
+                    }
+                    
+                    .o_report_layout_bubble .payment-table {
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        border-radius: 8px !important;
+                        overflow: hidden !important;
+                    }
+
+                    .o_report_layout_bubble .payment-table th {
+                        background-color: #441560 !important;
+                        color: white !important;
+                        font-size: 16px !important;
+                        <!-- border: none !important; -->
+                    }
+                    
+                    .o_report_layout_bubble .pay-history {
+                        font-size: 25px;
+                        font-weight: bold;
+                    }
+                    
+                    .o_report_layout_bubble .payment-history th {
+                        background-color: #441560 !important;
+                        color: white !important;
+                        <!-- border: none !important; -->
+                        font-size: 12px !important;
+                        text-align: center !important;
+                        vertical-align: middle !important;
+                    }
+                    
+                    .o_report_layout_bubble .page {
+                        padding-top: 20px !important;
+                    }
+                </style>
+
+                <style>
+                    @media print {
+                        /* Keep sections together */
+                        .keep-together {
+                            page-break-inside: avoid !important;
+                            break-inside: avoid !important;
+                        }
+                        
+                        /* Keep headers with content */
+                        h4, h5 {
+                            page-break-after: avoid !important;
+                            break-after: avoid !important;
+                        }
+                        
+                        /* Keep table headers with rows */
+                        thead {
+                            display: table-header-group !important;
+                        }
+                        
+                        /* Prevent breaks inside table rows */
+                        tr {
+                            page-break-inside: avoid !important;
+                            break-inside: avoid !important;
+                        }
+                        
+                        /* Keep payment sections together */
+                        .payment-info-section {
+                            page-break-inside: avoid !important;
+                            break-inside: avoid !important;
+                        }
+                        
+                        /* Keep the payment history summary table together */
+                        .payment-history {
+                            page-break-inside: avoid !important;
+                            break-inside: avoid !important;
+                        }
+                        
+                        /* Keep status bar with totals */
+                        .layaway-status-section {
+                            page-break-inside: avoid !important;
+                            break-inside: avoid !important;
+                        }
+                    }
+                </style>
+                
+                <style>
+                    /* Reduce space after company header/logo section */
+                    .header {
+                        margin-bottom: 10px !important;
+                        padding-bottom: 10px !important;
+                    }
+                    
+                    /* Reduce top margin/padding of the page content that follows header */
+                    .article, .page {
+                        margin-top: 15px !important;
+                        padding-top: 15px !important;
+                    }
+                    
+                    /* If company info is in a specific container */
+                    .company_details, .company-details {
+                        margin-bottom: 10px !important;
+                        padding-bottom: 10px !important;
+                    }
+                    
+                    /* Target the first element after header */
+                    .header + * {
+                        margin-top: 10px !important;
+                    }
+                    
+                    /* More specific targeting for the address row */
+                    .page &gt; .row:first-child,
+                    .article &gt; .row:first-child {
+                        margin-top: 5px !important;
+                        padding-top: 5px !important;
+                    }
+                    
+                    /* Override any mt-4, mt-5 classes on first elements */
+                    .page &gt; .mt-4:first-child,
+                    .page &gt; .mt-5:first-child {
+                        margin-top: 10px !important;
+                    }
+                </style>
+                
+                <style>
+                    /* Override address layout margins */
+                    .address.row.mb-4 {
+                        margin-bottom: 10px !important;
+                    }
+                    
+                    /* Also override the inner address div */
+                    div[name="address"] {
+                        margin-top: 0 !important;
+                        margin-bottom: 10px !important;
+                    }
+                    
+                    /* If needed, be more specific */
+                    .page .address.row {
+                        margin-bottom: 10px !important;
+                    }
+                </style>
+
+                <t t-set="address">
+                    <div t-field="doc.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}" style="color: #441560; line-height: 1.2; margin-bottom: 0;"/>
+                    <div t-if="doc.partner_id.phone" style="color: #441560; display: block; clear: both;">
+                        <i class="fa fa-phone" style="color: #B48A5F; margin-right: 5px;"/>
+                        <span t-field="doc.partner_id.phone"/>
+                    </div>
+                </t>
+                
+                <div class="page">
+                    <!-- Document title with reduced spacing and Raised text -->
+                    <h1 class="document-title" style="color: #441560; font-weight: 550; text-align: center; margin: 15px 0 10px 0 !important; text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25);">POS Sales Order</h1>
+
+                    <!-- Document info row -->
+                    <t t-set="centered_container">
+                        <div class="mx-auto" style="width: 55%; padding-left: 40px;">
+                            <div class="row justify-content-center">
+                                <div t-if="doc.date_order" class="col" name="informations_date" style="font-size: 18px;">
+                                    <strong style="color: #441560;">Date</strong>
+                                    <div style="color: #B48A5F; font-weight: bold; font-size: 16px;" t-field="doc.date_order" t-options="{&quot;format&quot;: &quot;MM/dd/YYYY&quot;}"/>
+                                </div>
+                                <div class="col" name="informations_reference" style="font-size: 18px;">
+                                    <strong style="color: #441560;">Order #</strong>
+                                    <div><span style="color: #B48A5F; font-weight: bold; font-size: 16px;" t-esc="doc.name.removeprefix('Register-')"/></div>
+                                </div>
+                                <div t-if="doc.cashier" class="col" name="informations_emplid" style="font-size: 18px; white-space: nowrap;">
+                                    <strong style="color: #441560;">Salesperson</strong>
+                                    <div style="color: #B48A5F; font-weight: bold; font-size: 16px; white-space: nowrap;" t-field="doc.cashier"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-esc="centered_container"/>
+
+                    <!-- Products table -->
+                    <!-- Get linked sale order -->
+                    <t t-set="sale_order" t-value="False"/>
+                    <t t-if="doc.lines">
+                        <t t-foreach="doc.lines" t-as="line">
+                            <t t-if="not sale_order">
+                                <t t-if="line.sale_order_origin_id">
+                                    <t t-set="sale_order" t-value="line.sale_order_origin_id"/>
+                                </t>
+                                <t t-elif="line.sale_order_line_id and line.sale_order_line_id.order_id">
+                                    <t t-set="sale_order" t-value="line.sale_order_line_id.order_id"/>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- ENHANCED: If no SO found and this is a REFUND, look in related orders -->
+                    <t t-if="not sale_order and 'REFUND' in doc.name">
+                        <!-- Find the parent order (remove REFUND suffix) -->
+                        <t t-set="parent_name" t-value="doc.name.replace(' REFUND', '').replace('-REFUND', '')"/>
+                        
+                        <t t-set="parent_order" t-value="request.env['pos.order'].sudo().search([                             '|',                             ('name', '=', parent_name),                             ('pos_reference', '=', parent_name)                         ], limit=1)"/>
+                        
+                        <!-- Check parent order for SO link -->
+                        <t t-if="parent_order">
+                            <t t-foreach="parent_order.lines" t-as="line">
+                                <t t-if="not sale_order">
+                                    <t t-if="line.sale_order_origin_id">
+                                        <t t-set="sale_order" t-value="line.sale_order_origin_id"/>
+                                    </t>
+                                    <t t-elif="line.sale_order_line_id and line.sale_order_line_id.order_id">
+                                        <t t-set="sale_order" t-value="line.sale_order_line_id.order_id"/>
+                                    </t>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- Get base order identifiers -->
+                    <t t-set="doc_name_clean" t-value="doc.name.replace('Order ', '').replace('Register-', '').strip()"/>
+                    <t t-set="is_refund_doc" t-value="'REFUND' in doc_name_clean"/>
+                    
+                    <!-- Extract base pattern -->
+                    <t t-if="is_refund_doc">
+                        <t t-set="base_pattern" t-value="doc_name_clean.replace(' REFUND', '').replace('-REFUND', '')"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="base_pattern" t-value="doc_name_clean"/>
+                    </t>
+                    
+                    <!-- Find ALL related orders -->
+                    <t t-set="all_related_order_ids" t-value="[]"/>
+                    
+                    <!-- Method 1: Direct name matching with REFUND suffix -->
+                    <t t-if="not is_refund_doc">
+                        <!-- Looking from original order - find refunds -->
+                        <t t-set="refund_names" t-value="[                             doc.name + ' REFUND',                             doc.name + '-REFUND',                             doc.pos_reference + ' REFUND' if doc.pos_reference else '',                             doc.pos_reference + '-REFUND' if doc.pos_reference else ''                         ]"/>
+                        
+                        <t t-foreach="refund_names" t-as="refund_name">
+                            <t t-if="refund_name">
+                                <t t-set="refund_orders" t-value="request.env['pos.order'].sudo().search([                                     '|',                                     ('name', '=', refund_name),                                     ('pos_reference', '=', refund_name)                                 ])"/>
+                                <t t-foreach="refund_orders" t-as="order">
+                                    <t t-if="order.id not in all_related_order_ids">
+                                        <t t-set="all_related_order_ids" t-value="all_related_order_ids + [order.id]"/>
+                                    </t>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <!-- Looking from refund order - find original -->
+                        <t t-set="original_name" t-value="doc.name.replace(' REFUND', '').replace('-REFUND', '')"/>
+                        <t t-set="original_orders" t-value="request.env['pos.order'].sudo().search([                             '|',                             ('name', '=', original_name),                             ('pos_reference', '=', original_name)                         ])"/>
+                        <t t-foreach="original_orders" t-as="order">
+                            <t t-if="order.id not in all_related_order_ids">
+                                <t t-set="all_related_order_ids" t-value="all_related_order_ids + [order.id]"/>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- Method 2: By Sale Order if available -->
+                    <t t-if="sale_order">
+                        <t t-set="so_orders" t-value="request.env['pos.order'].sudo().search([                             '|',                             ('lines.sale_order_origin_id', '=', sale_order.id),                             ('lines.sale_order_line_id.order_id', '=', sale_order.id)                         ])"/>
+                        
+                        <t t-foreach="so_orders" t-as="order">
+                            <t t-if="order.id not in all_related_order_ids">
+                                <t t-set="all_related_order_ids" t-value="all_related_order_ids + [order.id]"/>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    
+                    <!-- Check for Sequential Order Numbers - Same Custome Name -->
+                    <t t-if="'Register-' in doc_name_clean and '/' in doc_clean_name">
+                        <!-- Extract components -->
+                        <t t-set="prefix_part" t-value="doc_clean_name.split('Register-')[1]"/>
+                        <t t-set="store_session" t-value="prefix_part.split('/')[0]"/>
+                        <t t-set="order_num" t-value="prefix_part.split('/')[1]"/>
+                        
+                        <!-- Convert to integer -->
+                        <t t-set="order_num_int" t-value="int(order_num)"/>
+                        
+                        <!-- Look for adjacent orders (±1) -->
+                        <t t-set="order_nums_to_find" t-value="[                             str(order_num_int - 1).zfill(4),                             str(order_num_int).zfill(4),                             str(order_num_int + 1).zfill(4),                         ]"/>
+                        
+                        <t t-foreach="order_nums_to_find" t-as="num">
+                            <t t-set="order_name" t-value="'Register-' + store_session + '/' + num"/>
+                            
+                            <t t-set="found_orders" t-value="request.env['pos.order'].sudo().search([                                 '|', '|',                                 ('name', '=', order_name),                                 ('name', '=', order_name + ' REFUND'),                                 ('pos_reference', '=', order_name)                             ])"/>
+                            
+                            <t t-foreach="found_orders" t-as="order">
+                                <!-- ONLY include if same customer or no customer set -->
+                                <t t-set="same_customer" t-value="True"/>
+                                <t t-if="doc.partner_id and order.partner_id">
+                                    <t t-set="same_customer" t-value="doc.partner_id.id == order.partner_id.id"/>
+                                </t>
+                                
+                                <t t-if="same_customer and order.id not in all_related_order_ids">
+                                    <t t-set="all_related_order_ids" t-value="all_related_order_ids + [order.id]"/>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    
+                    
+                    <t t-if="doc.partner_id and len(all_related_order_ids) &lt;= 1">
+                        <!-- Only use customer search if we haven't found enough orders yet -->
+                        
+                        <!-- Set reasonable time window (e.g., same day ± 1 day) -->
+                        <t t-set="date_min" t-value="(doc.date_order - datetime.timedelta(days=1)) if doc.date_order else datetime.datetime.now() - datetime.timedelta(days=1)"/>
+                        <t t-set="date_max" t-value="(doc.date_order + datetime.timedelta(days=1)) if doc.date_order else datetime.datetime.now()"/>
+                        
+                        <!-- Search for same customer orders in time window -->
+                        <t t-set="customer_orders" t-value="request.env['pos.order'].sudo().search([                             ('partner_id', '=', doc.partner_id.id),                             ('date_order', '&gt;=', date_min),                             ('date_order', '&lt;=', date_max),                             ('id', 'not in', all_related_order_ids or [0])                         ], order='date_order')"/>
+                        
+                        <!-- Smart filtering: Look for orders with similar products or amounts -->
+                        <t t-set="doc_product_ids" t-value="doc.lines.mapped('product_id.id')"/>
+                        
+                        <t t-foreach="customer_orders" t-as="cust_order">
+                            <t t-set="order_product_ids" t-value="cust_order.lines.mapped('product_id.id')"/>
+                            
+                            <!-- Check for product overlap or refund relationship -->
+                            <t t-set="has_overlap" t-value="bool(set(doc_product_ids) &amp; set(order_product_ids))"/>
+                            <t t-set="is_refund_pair" t-value="'REFUND' in cust_order.name or 'REFUND' in doc.name"/>
+                            <t t-set="similar_total" t-value="abs(abs(cust_order.amount_total) - abs(doc.amount_total)) &lt; 50"/>
+                            
+                            <!-- Include if there's product overlap, refund relationship, or very similar totals -->
+                            <t t-if="has_overlap or is_refund_pair or similar_total">
+                                <t t-if="cust_order.id not in all_related_order_ids">
+                                    <t t-set="all_related_order_ids" t-value="all_related_order_ids + [cust_order.id]"/>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    
+                    
+                                        
+                    <!-- Always include current doc -->
+                    <t t-if="doc.id not in all_related_order_ids">
+                        <t t-set="all_related_order_ids" t-value="all_related_order_ids + [doc.id]"/>
+                    </t>
+                    
+                    <!-- Get unique orders sorted by date -->
+                    <t t-if="all_related_order_ids">
+                        <t t-set="related_pos_orders" t-value="request.env['pos.order'].sudo().browse(list(set(all_related_order_ids))).sorted('create_date')"/>
+                    </t>
+                    <t t-else="">
+                        <t t-set="related_pos_orders" t-value="request.env['pos.order'].sudo().browse([doc.id])"/>
+                    </t>
+                    
+                    <!-- DEBUG: Show what we're finding -->
+                    <t t-if="user.has_group('base.group_no_one')">
+                        <div style="background: yellow; padding: 15px; margin: 20px 0; border: 3px solid red;">
+                            <h4>🔍 Order Search Debug:</h4>
+                            <p><strong>Current Doc:</strong> <span t-field="doc.name"/> (ID: <span t-field="doc.id"/>)</p>
+                            <p><strong>Doc Name Clean:</strong> <span t-esc="doc_name_clean"/></p>
+                            <p><strong>Is Refund Doc:</strong> <span t-esc="is_refund_doc"/></p>
+                            <p><strong>Base Pattern:</strong> <span t-esc="base_pattern"/></p>
+                        </div>
+                    </t>
+                    
+                    <!-- Build COMPLETE product state from ALL orders -->
+                    <t t-set="product_state" t-value="dict()"/>
+                    <t t-set="has_modifications" t-value="False"/>
+                    <t t-set="has_refunds" t-value="False"/>
+                    <t t-set="has_actual_products" t-value="False"/>
+                    <t t-set="has_returns" t-value="False"/>
+                    
+                    <!-- First, process all POS lines to see what we have -->
+                    <t t-foreach="related_pos_orders" t-as="pos_order">
+                        <t t-foreach="pos_order.lines" t-as="line">
+                            <t t-set="is_down_payment" t-value="'down payment' in line.product_id.name.lower()"/>
+                            
+                            <!-- Track if we have actual products (not just down payments) -->
+                            <t t-if="not is_down_payment">
+                                <t t-set="has_actual_products" t-value="True"/>
+                                <t t-set="prod_key" t-value="str(line.product_id.id)"/>
+                                
+                                <!-- Initialize if needed -->
+                                <t t-if="prod_key not in product_state">
+                                    <t t-set="product_state" t-value="dict(product_state, **{                                         prod_key: {                                             'product': line.product_id,                                             'lines': [],                                             'total_sold': 0.0,                                             'total_returned': 0.0,                                             'net_qty': 0.0,                                             'price_unit': line.price_unit,                                             'discount': float(line.discount or 0),                                             'tax_ids': line.tax_ids,                                             'first_line': line,                                             'has_returns': False,                                             'from_pos': True                                         }                                     })"/>
+                                </t>
+                                
+                                <!-- Update quantities -->
+                                <t t-set="prod_data" t-value="product_state[prod_key]"/>
+                                <t t-set="lines_list" t-value="prod_data['lines'] + [line]"/>
+                                
+                                <t t-if="line.qty &gt; 0">
+                                    <t t-set="total_sold" t-value="prod_data['total_sold'] + line.qty"/>
+                                    <t t-set="total_returned" t-value="prod_data['total_returned']"/>
+                                </t>
+                                <t t-else="">
+                                    <t t-set="has_refunds" t-value="True"/>
+                                    <t t-set="total_sold" t-value="prod_data['total_sold']"/>
+                                    <t t-set="total_returned" t-value="prod_data['total_returned'] + abs(line.qty)"/>
+                                    <t t-set="has_returns" t-value="True"/>
+                                </t>
+                                
+                                <t t-set="net_qty" t-value="total_sold - total_returned"/>
+                                
+                                <!-- Update product state -->
+                                <t t-set="product_state" t-value="dict(product_state, **{                                     prod_key: dict(prod_data, **{                                         'lines': lines_list,                                         'total_sold': total_sold,                                         'total_returned': total_returned,                                         'net_qty': net_qty,                                         'has_returns': has_returns,                                         'from_pos': True                                     })                                 })"/>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- Determine if this is a layaway order (SO exists but only down payments in POS) -->
+                    <t t-set="is_layaway_order" t-value="sale_order and not has_actual_products"/>
+                    
+                    <!-- If layaway, use SO products for display -->
+                    <t t-if="is_layaway_order">
+                        <!-- Clear any existing state and use SO -->
+                        <t t-set="product_state" t-value="dict()"/>
+                        
+                        <t t-foreach="sale_order.order_line" t-as="so_line">
+                            <t t-if="not so_line.is_downpayment">
+                                <t t-set="prod_key" t-value="str(so_line.product_id.id)"/>
+                                
+                                <t t-set="product_state" t-value="dict(product_state, **{                                     prod_key: {                                         'product': so_line.product_id,                                         'lines': [so_line],                                         'total_sold': so_line.product_uom_qty,                                         'total_returned': 0.0,                                         'net_qty': so_line.product_uom_qty,                                         'price_unit': so_line.price_unit,                                         'discount': float(so_line.discount or 0),                                         'tax_ids': so_line.tax_id,                                         'first_line': so_line,                                         'has_returns': False,                                         'from_so': True                                     }                                 })"/>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- For mixed orders (has products AND SO), check for removed items -->
+                    <t t-if="sale_order and has_actual_products">
+                        <t t-foreach="sale_order.order_line" t-as="so_line">
+                            <t t-if="not so_line.is_downpayment">
+                                <t t-set="prod_key" t-value="str(so_line.product_id.id)"/>
+                                
+                                <!-- If SO product not in POS, it was removed -->
+                                <t t-if="prod_key not in product_state">
+                                    <!-- This product was removed before settlement -->
+                                    <t t-set="product_state" t-value="dict(product_state, **{                                         prod_key: {                                             'product': so_line.product_id,                                             'lines': [so_line],                                             'total_sold': so_line.product_uom_qty,                                             'total_returned': 0.0,                                             'net_qty': 0.0,                                             'price_unit': so_line.price_unit,                                             'discount': float(so_line.discount or 0),                                             'tax_ids': so_line.tax_id,                                             'first_line': so_line,                                             'has_returns': False,                                             'is_removed': True                                         }                                     })"/>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <t t-if="len(related_pos_orders) &gt; 1">
+                        <t t-set="has_modifications" t-value="True"/>
+                    </t>
+                    
+                    <t t-set="display_discount" t-value="False"/>
+                    <!-- Check product_state for discounts -->
+                    <t t-foreach="product_state.items()" t-as="item">
+                        <t t-set="prod_data" t-value="item[1]"/>
+                        <t t-if="prod_data.get('discount', 0) &gt; 0">
+                            <t t-set="display_discount" t-value="True"/>
+                        </t>
+                    </t>
+                                        
+                    <!-- Also check any return lines -->
+                    <t t-foreach="product_state.items()" t-as="item">
+                        <t t-set="prod_data" t-value="item[1]"/>
+                        <t t-if="'lines' in prod_data">
+                            <t t-foreach="prod_data['lines']" t-as="line">
+                                <t t-if="line.discount and line.discount &gt; 0">
+                                    <t t-set="display_discount" t-value="True"/>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- Create final_products alias -->
+                    <t t-set="final_products" t-value="product_state"/>                    
+                    <!-- End of Building Lines for Display -->
+
+                    <!-- Calculate totals -->
+                    <t t-set="calculated_subtotal" t-value="0.0"/>
+                    <t t-set="calculated_tax" t-value="0.0"/>
+                    <t t-set="down_payment_refund_total" t-value="0.0"/>
+                    <t t-set="order_total" t-value="0.0"/>
+                    <t t-set="order_tax" t-value="0.0"/>
+                    <t t-set="order_subtotal" t-value="0.0"/>
+                    
+                    <!-- Track if we've set totals -->
+                    <t t-set="totals_set" t-value="False"/>
+                    
+                    
+                    
+                    <!-- Check if this order has both positive and negative lines -->
+                    <t t-set="has_positive_lines" t-value="False"/>
+                    <t t-set="has_negative_lines" t-value="False"/>
+                    
+                    <t t-foreach="product_state.items()" t-as="item">
+                        <t t-set="prod_data" t-value="item[1]"/>
+                        <t t-if="'lines' in prod_data">
+                            <t t-foreach="prod_data['lines']" t-as="line">
+                                <t t-if="line._name == 'pos.order.line'">
+                                    <t t-if="line.qty &gt; 0">
+                                        <t t-set="has_positive_lines" t-value="True"/>
+                                    </t>
+                                    <t t-if="line.qty &lt; 0">
+                                        <t t-set="has_negative_lines" t-value="True"/>
+                                    </t>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    <!-- If Mixed Order (returns and sales) use POS Totals -->
+                    <t t-set="has_mixed_order" t-value="has_positive_lines and has_negative_lines"/>
+
+                    <t t-if="has_mixed_order and doc.amount_total">
+                        <t t-set="order_total" t-value="float(doc.amount_total)"/>
+                        <t t-set="order_tax" t-value="float(doc.amount_tax)"/>
+                        <t t-set="order_subtotal" t-value="float(doc.amount_total - doc.amount_tax)"/>
+                        <t t-set="totals_set" t-value="True"/>
+                        
+                        <!-- Debug -->
+                        <t t-if="user.has_group('base.group_no_one')">
+                            <div style="background: #90EE90; padding: 10px; margin: 10px 0; border: 2px solid green;">
+                                <p><strong>✓ Mixed Order - Using POS Totals (CORRECT):</strong></p>
+                                <p>Has Positive Lines: <span t-esc="has_positive_lines"/></p>
+                                <p>Has Negative Lines: <span t-esc="has_negative_lines"/></p>
+                                <p>POS Doc Total: $<span t-esc="'{:.2f}'.format(doc.amount_total)"/></p>
+                                <p>POS Doc Tax: $<span t-esc="'{:.2f}'.format(doc.amount_tax)"/></p>
+                                <p>Final Order Total: $<span t-esc="'{:.2f}'.format(order_total)"/></p>
+                            </div>
+                        </t>
+                    </t>
+                    
+                    
+                    <!-- For layaway orders with SO -->
+                    <t t-elif="not totals_set and is_layaway_order and sale_order">
+                        <t t-set="order_subtotal" t-value="float(sale_order.amount_untaxed)"/>
+                        <t t-set="order_tax" t-value="float(sale_order.amount_tax)"/>
+                        <t t-set="order_total" t-value="float(sale_order.amount_total)"/>
+                        <t t-set="totals_set" t-value="True"/>
+                    </t>
+                    
+                    
+                    <!-- For Simple orders without modifications -->
+                    <t t-elif="not totals_set and not has_refunds and not has_modifications and doc.amount_total">
+                        <t t-set="order_total" t-value="float(doc.amount_total)"/>
+                        <t t-set="order_tax" t-value="float(doc.amount_tax)"/>
+                        <t t-set="order_subtotal" t-value="float(doc.amount_total - doc.amount_tax)"/>
+                        <t t-set="totals_set" t-value="True"/>
+                    </t>
+                    
+                    
+                    <!-- Calculate from product_state ONLY if Not Already Set -->
+                    <t t-if="not totals_set">
+                        <t t-foreach="product_state.items()" t-as="item">
+                            <t t-set="prod_data" t-value="item[1]"/>
+                            <t t-set="is_down_payment" t-value="'down payment' in prod_data['product'].name.lower()"/>
+                            
+                            <!-- Skip down payments and removed items -->
+                            <t t-if="not is_down_payment and not prod_data.get('is_removed', False)">
+                                <!-- Use NET quantity (already accounts for returns) -->
+                                <t t-set="net_qty" t-value="float(prod_data.get('net_qty', 0))"/>
+                                
+                                <t t-if="net_qty != 0">  <!-- Include negative net quantities -->
+                                    <t t-set="line_subtotal" t-value="net_qty * float(prod_data.get('price_unit', 0)) * (1 - float(prod_data.get('discount', 0))/100)"/>
+                                    <t t-set="calculated_subtotal" t-value="calculated_subtotal + line_subtotal"/>
+                                    
+                                    <!-- Calculate tax -->
+                                    <t t-if="prod_data.get('tax_ids')">
+                                        <t t-foreach="prod_data['tax_ids']" t-as="tax">
+                                            <t t-set="tax_amount" t-value="line_subtotal * float(tax.amount or 0) / 100"/>
+                                            <t t-set="calculated_tax" t-value="calculated_tax + tax_amount"/>
+                                        </t>
+                                    </t>
+                                </t>
+                            </t>
+                        </t>
+                        
+                        <t t-set="order_subtotal" t-value="round(calculated_subtotal, 2)"/>
+                        <t t-set="order_tax" t-value="round(calculated_tax, 2)"/>
+                        <t t-set="order_total" t-value="round(calculated_subtotal + calculated_tax, 2)"/>
+                    </t>
+                    
+                    
+                    
+                    <!-- Check Doc Type -->
+                    <t t-set="is_refund_document" t-value="'REFUND' in doc.name"/>
+                    
+                    <!-- Verify Doc Type -->
+                    <!-- Set Calc Totals for Refund Documents with Mixed Transactions -->
+                    <t t-if="is_refund_document and has_mixed_order">
+                        <!-- Calc Net Amounts from the Actual Lines -->
+                        <t t-set="caculated_subtotal" t-value="0.0"/>
+                        <t t-set="calculated_tax" t-value="0.0"/>
+
+                        <t t-foreach="doc.lines" t-as="line">
+                            <t t-set="is_down_payment" t-value="'down payment' in line.product_id.name.lower()"/>
+                            <t t-if="not is_down_payment">
+                                <t t-set="line_subtotal" t-value="line.qty * line.price_unit * (1 - (line.discount or 0)/100)"/>
+                                <t t-set="calculated_subtotal" t-value="calculated_subtotal + line_subtotal"/>
+                                
+                                <!-- Calculate tax -->
+                                <t t-if="line.tax_ids">
+                                    <t t-foreach="line.tax_ids" t-as="tax">
+                                        <t t-set="line_tax" t-value="line_subtotal * float(tax.amount or 0) / 100"/>
+                                        <t t-set="calculated_tax" t-value="calculated_tax + line_tax"/>
+                                    </t>
+                                </t>
+                            </t>
+                        </t>
+                        
+                        <t t-set="order_subtotal" t-value="round(calculated_subtotal, 2)"/>
+                        <t t-set="order_tax" t-value="round(calculated_tax, 2)"/>
+                        <t t-set="order_total" t-value="round(calculated_subtotal + calculated_tax, 2)"/>
+                        <t t-set="totals_set" t-value="True"/>
+                        
+                        <!-- Debug -->
+                        <t t-if="user.has_group('base.group_no_one')">
+                            <div style="background: #FFE4B5; padding: 10px; margin: 10px 0; border: 2px solid orange;">
+                                <p><strong>✓ Refund Document Totals:</strong></p>
+                                <p>Calculated from doc.lines</p>
+                                <p>Subtotal: $<span t-esc="'{:.2f}'.format(order_subtotal)"/></p>
+                                <p>Tax: $<span t-esc="'{:.2f}'.format(order_tax)"/></p>
+                                <p>Total: $<span t-esc="'{:.2f}'.format(order_total)"/></p>
+                            </div>
+                        </t>                    
+                    </t>
+                    
+                                        
+                    <!-- Ensure currency is set -->
+                    <t t-set="order_currency" t-value="doc.currency_id or (sale_order.currency_id if sale_order else doc.company_id.currency_id)"/>
+                    
+                    
+                    <!-- Final debug - should show the CORRECT values -->
+                    <t t-if="user.has_group('base.group_no_one')">
+                        <div style="background: #ffffcc; padding: 10px; margin: 10px 0; border: 2px solid orange;">
+                            <h5>ACTUAL Final Totals Being Used:</h5>
+                            <p>Subtotal: $<span t-esc="'{:.2f}'.format(order_subtotal)"/></p>
+                            <p>Tax: $<span t-esc="'{:.2f}'.format(order_tax)"/></p>
+                            <p>Total: $<span t-esc="'{:.2f}'.format(order_total)"/></p>
+                            <p>Was Mixed Order: <span t-esc="has_mixed_order"/></p>
+                            <p>Totals Set By: <span t-esc="'POS Doc' if has_mixed_order else 'Calculation'"/></p>
+                        </div>
+                    </t>                    
+                    
+                    
+                    
+                    <!-- Show appropriate indicator -->
+                    <t t-if="sale_order_cancelled">
+                        <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px; padding: 10px; margin: 20px 0;">
+                            <i class="fa fa-exclamation-triangle" style="color: #721c24; margin-right: 10px;"/>
+                            <strong style="color: #721c24;">Linked to Cancelled Sales Order: <span t-field="sale_order.name"/></strong>
+                        </div>
+                    </t>
+                    
+                    <t t-if="is_full_refund">
+                        <div class="mx-auto" style="width: 75%;">
+                            <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px; padding: 10px; margin: 20px 0; text-align: center !important;">
+                                <i class="fa fa-undo" style="color: #721c24; margin-right: 10px;"/>
+                                <strong style="color: #721c24; font-size: 15px;">FULL REFUND</strong>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-elif="has_refunds">
+                        <div class="mx-auto" style="width: 75%;">
+                            <div style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 5px; padding: 10px; margin: 20px 0; text-align: center !important;">
+                                <i class="fa fa-exchange" style="color: #856404; margin-right: 10px;"/>
+                                <strong style="color: #856404; font-size: 15px;">Order contains returns/exchanges</strong>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-elif="has_modifications">
+                        <div class="mx-auto" style="width: 75%;">
+                            <div style="background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 5px; padding: 10px; margin: 20px 0; text-align: center !important;">
+                                <i class="fa fa-info-circle" style="color: #0c5460; margin-right: 10px;"/>
+                                <strong style="color: #0c5460; font-size: 15px;">Order modified before settlement</strong>
+                            </div>
+                        </div>
+                    </t>
+                    
+                    <!-- After main product processing, handle down payment refunds separately if needed -->
+                    <t t-set="down_payment_refunds" t-value="[]"/>
+                    <t t-foreach="related_pos_orders" t-as="pos_order">
+                        <t t-foreach="pos_order.lines" t-as="line">
+                            <t t-if="'down payment' in line.product_id.name.lower() and line.qty &lt; 0">
+                                <t t-set="down_payment_refunds" t-value="down_payment_refunds + [line]"/>
+                            </t>
+                        </t>
+                    </t>
+                    
+                    
+                    <!-- Main Product Table -->
+                    <div>
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-12" style="margin: 20px 0 0 0 !important;">
+                                    <table class="table table-sm main-product-table"> <!-- style="width: 100%; margin-top: 20px; border-collapse: collapse;"> -->
+                                        <thead>
+                                            <tr class="header-row" style="border-bottom: solid 2px #B48A5F;">
+                                                <th class="text-start" style="font-size: 17px; color: #441560; font-weight: bold;">Product Description</th>
+                                                <th class="text-end text-nowrap" style="font-size: 17px; color: #441560; font-weight: bold;">Quantity</th>
+                                                <th class="text-end text-nowrap" style="font-size: 17px; color: #441560; font-weight: bold;">Unit Price</th>
+                                                <t t-if="display_discount">
+                                                    <th class="text-end text-nowrap" style="font-size: 17px; color: #441560; font-weight: bold;">Disc.%</th>
+                                                </t>
+                                                <th class="text-end text-nowrap" style="font-size: 17px; color: #441560; font-weight: bold;">Taxes</th>
+                                                <th class="text-end text-nowrap" style="font-size: 17px; color: #441560; font-weight: bold;">Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="sale_tbody">
+                                            <!-- For mixed orders (same transaction returns/exchanges), show actual lines -->
+                                            <t t-if="has_mixed_order">
+                                                <!-- Process each unique line from the current document -->
+                                                <t t-set="displayed_line_ids" t-value="[]"/>
+                                                
+                                                <t t-foreach="doc.lines" t-as="line">
+                                                    <!-- Skip down payments -->
+                                                    <t t-set="is_down_payment" t-value="'down payment' in line.product_id.name.lower()"/>
+                                                    
+                                                    <t t-if="not is_down_payment and line.id not in displayed_line_ids">
+                                                        <t t-set="displayed_line_ids" t-value="displayed_line_ids + [line.id]"/>
+                                                        <t t-set="line_qty" t-value="float(line.qty)"/>
+                                                        <t t-set="is_return" t-value="line_qty &lt; 0"/>
+                                                        
+                                                        <tr t-att-style="'color: #dc3545;' if is_return else ''">
+                                                            <td>
+                                                                <span t-att-style="'color: #dc3545;' if is_return else 'color: #441560;'" t-esc="line.product_id.name"/>
+                                                                <t t-if="is_return">
+                                                                    <span class="badge badge-danger ms-2" style="background-color: #dc3545; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">RETURN</span>
+                                                                </t>
+                                                            </td>
+                                                            
+                                                            <td class="text-end text-nowrap" style="color: #441560;">
+                                                                <span t-esc="int(line_qty)"/> Unit(s)
+                                                            </td>
+                                                            
+                                                            <td class="text-end text-nowrap" style="color: #441560;">
+                                                                <span t-field="line.price_unit"/>
+                                                            </td>
+                                                            
+                                                            <td t-if="display_discount" class="text-end text-nowrap" style="color: #441560;">
+                                                                <span t-field="line.discount"/>%
+                                                            </td>
+                                                            
+                                                            <td class="text-end text-nowrap" style="color: #441560;">
+                                                                <t t-if="line.tax_ids">
+                                                                    <span t-esc="', '.join(line.tax_ids.mapped(lambda t: str(int(t.amount)) + '%'))"/>
+                                                                </t>
+                                                            </td>
+                                                            
+                                                            <td class="text-end text-nowrap" t-att-style="'font-weight: bold; color: #dc3545;' if is_return else 'font-weight: bold; color: #B48A5F;'">
+                                                                <t t-set="line_amount" t-value="line_qty * line.price_unit * (1 - (line.discount or 0)/100)"/>
+                                                                <span t-esc="line_amount" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                            
+                                            <!-- For all other order types, use consolidated display -->
+                                            <t t-else="">
+                                                <t t-foreach="product_state.items()" t-as="item">
+                                                    <t t-set="prod_key" t-value="item[0]"/>
+                                                    <t t-set="prod_data" t-value="item[1]"/>
+                                                    
+                                                    <!-- Skip down payments -->
+                                                    <t t-set="is_down_payment" t-value="'down payment' in prod_data['product'].name.lower()"/>
+                                                    
+                                                    <t t-if="not is_down_payment">
+                                                        <t t-set="net_qty" t-value="float(prod_data.get('net_qty', 0))"/>
+                                                        <t t-set="is_fully_returned" t-value="net_qty == 0 and prod_data.get('has_returns', False)"/>
+                                                        <t t-set="is_partially_returned" t-value="net_qty &gt; 0 and prod_data.get('has_returns', False)"/>
+                                                        <t t-set="is_layaway" t-value="prod_data.get('is_layaway', False)"/>
+                                                        <t t-set="is_removed" t-value="prod_data.get('is_removed', False)"/>
+                                                        
+                                                        <!-- Only show if there's something to show -->
+                                                        <t t-if="net_qty != 0 or is_fully_returned or is_removed or is_layaway">
+                                                            <tr t-att-style="'text-decoration: line-through; color: #999; opacity: 0.6;' if is_fully_returned else ''">
+                                                                <td>
+                                                                    <span t-att-style="'color: #999;' if is_full_returned else 'color: #B48A5F;'" t-esc="prod_data['product'].name"/>
+                                                                    <t t-if="is_fully_returned">
+                                                                        <span class="badge badge-secondary ms-2" style="background-color: #6c757d; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">RETURNED</span>
+                                                                    </t>
+                                                                    <t t-elif="is_partially_returned">
+                                                                        <span class="badge badge-warning ms-2" style="background-color: #ffc107; color: #000; padding: 2px 6px; border-radius: 3px; font-size: 10px;">PARTIAL</span>
+                                                                    </t>
+                                                                    <t t-elif="is_layaway">
+                                                                        <span class="badge badge-info ms-2" style="background-color: #17a2b8; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">LAYAWAY</span>
+                                                                    </t>
+                                                                    <t t-elif="is_removed">
+                                                                        <span class="badge badge-danger ms-2" style="background-color: #dc3545; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">REMOVED</span>
+                                                                    </t>
+                                                                </td>
+                                                                
+                                                                <td class="text-end text-nowrap" style="color: #441560;">
+                                                                    <span t-esc="int(net_qty) if not is_removed else 0"/> Unit(s)
+                                                                </td>
+                                                                
+                                                                <td class="text-end text-nowrap" style="color: #441560;">
+                                                                    <span t-esc="prod_data.get('price_unit', 0)"/>
+                                                                </td>
+                                                                
+                                                                <td t-if="display_discount" class="text-end text-nowrap" style="color: #441560;">
+                                                                    <span t-esc="prod_data.get('discount', 0)"/>%
+                                                                </td>
+                                                                
+                                                                <td class="text-end text-nowrap" style="color: #441560;">
+                                                                    <t t-if="prod_data.get('tax_ids')">
+                                                                        <span t-esc="', '.join(prod_data['tax_ids'].mapped(lambda t: str(int(t.amount)) + '%'))"/>
+                                                                    </t>
+                                                                </td>
+                                                                
+                                                                <td class="text-end text-nowrap" t-att-style="'font-weight: bold; ' + ('text-decoration: line-through; color: #999;' if (is_fully_returned or is_removed) else 'color: #B48A5F;')">
+                                                                    <t t-set="amount" t-value="net_qty * prod_data.get('price_unit', 0) * (1 - prod_data.get('discount', 0)/100)"/>
+                                                                    <span t-esc="amount" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="clearfix" style="page-break-inside: avoid; margin-top: 10px;">
+                                <div id="total_paid" class="row">
+                                    <div t-attf-class="#{'col-4' if report_type != 'html' else 'col-sm-7 col-md-5'} ms-auto">
+                                        <table class="table table-sm table-borderless main-total-table" style="border-top: solid 1px #B48A5F;">
+                                            <tbody>
+                                                <tr class="o_subtotal">
+                                                    <td class="text-end" style="color: #441560; font-size: 16px; font-weight: bold; padding-right: 0; border: none;">
+                                                        Total Tax:
+                                                    </td>
+                                                    <td class="text-end" style="color: #B48A5F; font-weight: bold; font-size: 17px; width: 120px; padding-left: 10px; border: none;">
+                                                        <span t-esc="order_tax" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                    </td>
+                                                </tr>
+                                                <tr class="total-row">
+                                                    <td class="text-end total-label" style="color: #441560; font-weight: bold; font-size: 16px; padding-right: 0; border: none;">
+                                                        Order Total:
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <span class="total-amount" t-esc="order_total" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Information Section -->
+                            <div style="break-inside: avoid !important; page-break-inside: avoid !important;">
+                                <div class="payment-info-section" style="margin: 30px 0 0 0;">
+                                    <h3 class="payment-header" style="color: #441560; text-align: center; font-style: italic; text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25);">Payment Information</h3>
+                                    
+                                    <table class="table table-sm payment-table">
+                                        <thead>
+                                            <tr style="border-bottom: solid 1px #B48A5F;">
+                                                <th class="text-start" style="color: #441560; font-size: 17px; font-weight: bold;">Date</th>
+                                                <th style="text-align: center; color: #441560; font-size: 17px; font-weight: bold;">Payment Method</th>
+                                                <th style="text-align: center; color: #441560; font-size: 17px; font-weight: bold;">Amount Paid</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Initialize payment collection -->
+                                            <t t-set="total_paid" t-value="0"/>
+                                            <t t-set="total_cancelled_payments" t-value="0"/>
+                                            <t t-set="all_payments" t-value="[]"/>
+                                            <t t-set="processed_payment_ids" t-value="[]"/>
+                                            
+                                            <!-- Calculate amount due correctly for refund documents -->
+                                            <t t-set="amount_due" t-value="order_total - total_paid"/>
+                                            
+                                            <!-- For refund documents, if order_total is negative and total_paid is positive, customer gets credit -->
+                                            <t t-if="is_refund_document and order_total &lt; 0">
+                                                <!-- The refund amount -->
+                                                <t t-set="refund_amount" t-value="abs(order_total)"/>
+                                                
+                                                <!-- If customer paid more than the net negative total, they have a credit -->
+                                                <t t-if="total_paid &gt; 0">
+                                                    <t t-set="customer_credit" t-value="refund_amount"/>
+                                                </t>
+                                            </t>
+                                            
+                                            <!-- Collect payments from related orders -->
+                                            <t t-if="related_pos_orders">
+                                                <t t-foreach="related_pos_orders" t-as="pos_order">
+                                                    <t t-set="has_cancelled_refund" t-value="False"/>
+                                                    <t t-set="refund_name" t-value="pos_order.name + ' REFUND'"/>
+                                                    
+                                                    <t t-set="refund_order" t-value="request.env['pos.order'].sudo().search([                                                         '|',                                                         ('name', '=', refund_name),                                                         ('pos_reference', '=', refund_name)                                                     ], limit=1)"/>
+                                                    
+                                                    <t t-if="refund_order and refund_order.state in ['cancel', 'cancelled']">
+                                                        <t t-set="has_cancelled_refund" t-value="True"/>
+                                                    </t>
+                                                    
+                                                    <t t-foreach="pos_order.payment_ids" t-as="payment">
+                                                        <t t-if="payment.id not in processed_payment_ids">
+                                                            <t t-set="processed_payment_ids" t-value="processed_payment_ids + [payment.id]"/>
+                                                            
+                                                            <t t-set="payment_dict" t-value="{                                                                 'date': payment.payment_date,                                                                 'method': payment.payment_method_id.name,                                                                 'amount': payment.amount,                                                                 'type': 'pos',                                                                 'reference': pos_order.pos_reference or pos_order.name,                                                                 'is_reversed': payment.amount &lt; 0,                                                                 'is_cancelled': pos_order.state in ['cancel', 'cancelled'] or has_cancelled_refund,                                                                 'has_cancelled_refund': has_cancelled_refund,                                                                 'order_state': pos_order.state,                                                                 'order_id': pos_order.id,                                                                 'payment_id': payment.id                                                             }"/>
+                                                            <t t-set="all_payments" t-value="all_payments + [payment_dict]"/>
+                                                        </t>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-foreach="doc.payment_ids" t-as="payment">
+                                                    <t t-set="payment_dict" t-value="{                                                         'date': payment.payment_date,                                                         'method': payment.payment_method_id.name,                                                         'amount': payment.amount,                                                         'type': 'pos',                                                         'reference': doc.pos_reference or doc.name,                                                         'is_reversed': payment.amount &lt; 0,                                                         'is_cancelled': doc.state in ['cancel', 'cancelled'],                                                         'order_state': doc.state,                                                         'order_id': doc.id,                                                         'payment_id': payment.id                                                     }"/>
+                                                    <t t-set="all_payments" t-value="all_payments + [payment_dict]"/>
+                                                </t>
+                                            </t>
+                                            
+                                            <!-- Invoice payments -->
+                                            <t t-if="sale_order">
+                                                <t t-foreach="sale_order.invoice_ids" t-as="invoice">
+                                                    <t t-if="invoice.state == 'cancel'">
+                                                        <t t-set="payment_dict" t-value="{                                                             'date': invoice.invoice_date,                                                             'method': 'Cancelled Invoice',                                                             'amount': -invoice.amount_total,                                                             'type': 'invoice_reversal',                                                             'reference': invoice.name + ' (CANCELLED)',                                                             'is_reversed': True,                                                             'is_cancelled': True                                                         }"/>
+                                                        <t t-set="all_payments" t-value="all_payments + [payment_dict]"/>
+                                                    </t>
+                                                    
+                                                    <t t-if="invoice.invoice_payments_widget">
+                                                        <t t-set="payments_widget" t-value="json.loads(invoice.invoice_payments_widget) if invoice.invoice_payments_widget else {'content': []}"/>
+                                                        <t t-foreach="payments_widget.get('content', [])" t-as="payment_info">
+                                                            <t t-set="payment_dict" t-value="{                                                                 'date': payment_info.get('date'),                                                                 'method': payment_info.get('journal_name', 'Invoice Payment'),                                                                 'amount': payment_info.get('amount'),                                                                 'type': 'invoice',                                                                 'reference': payment_info.get('ref', invoice.name),                                                                 'is_reversed': payment_info.get('amount', 0) &lt; 0,                                                                 'is_cancelled': False                                                             }"/>
+                                                            <t t-set="all_payments" t-value="all_payments + [payment_dict]"/>
+                                                        </t>
+                                                    </t>
+                                                    <t t-elif="invoice.state != 'cancel'">
+                                                        <t t-set="invoice_paid" t-value="invoice.amount_total - invoice.amount_residual"/>
+                                                        <t t-if="invoice_paid != 0">
+                                                            <t t-set="payment_dict" t-value="{                                                                 'date': invoice.invoice_date,                                                                 'method': 'Invoice Payment',                                                                 'amount': invoice_paid,                                                                 'type': 'invoice',                                                                 'reference': invoice.name,                                                                 'is_reversed': invoice_paid &lt; 0,                                                                 'is_cancelled': False                                                             }"/>
+                                                            <t t-set="all_payments" t-value="all_payments + [payment_dict]"/>
+                                                        </t>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                            
+                                            
+                                            <!-- Calculate totals only for items with net_qty > 0 -->
+                                            <t t-foreach="product_state.items()" t-as="item">
+                                                <t t-set="prod_data" t-value="item[1]"/>
+                                                
+                                                <!-- Skip down payments and removed items -->
+                                                <t t-set="is_down_payment" t-value="'down payment' in prod_data['product'].name.lower()"/>
+                                                <t t-if="not is_down_payment and prod_data['net_qty'] &gt; 0">
+                                                    <!-- Include in totals -->
+                                                    <t t-set="line_subtotal" t-value="prod_data['net_qty'] * prod_data['price_unit'] * (1 - prod_data['discount']/100)"/>
+                                                    <t t-set="calculated_subtotal" t-value="calculated_subtotal + line_subtotal"/>
+                                                    
+                                                    <!-- Calculate tax -->
+                                                    <t t-if="prod_data['tax_ids']">
+                                                        <t t-foreach="prod_data['tax_ids']" t-as="tax">
+                                                            <t t-set="calculated_tax" t-value="calculated_tax + (line_subtotal * float(tax.amount or 0) / 100)"/>
+                                                        </t>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                            
+                                            
+                                            <!-- Sort payments by date -->
+                                            <t t-set="all_payments" t-value="sorted(all_payments, key=lambda p: p['date'] or datetime.datetime.min)"/>
+                                            
+                                            <!-- Display all payments -->
+                                            <t t-foreach="all_payments" t-as="payment">
+                                                <t t-if="not payment.get('is_cancelled', False)">
+                                                    <tr>
+                                                        <td class="text-start" style="vertical-align: middle !important; color: #441560; font-weight: bold; font-size: 15px;">
+                                                            <t t-if="payment['date']">
+                                                                <span t-esc="payment['date']" t-options="{'widget': 'date', 'format': 'MM/dd/YYYY'}"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <span>--/--/----</span>
+                                                            </t>
+                                                        </td>
+                                                        <td class="text-start" style="vertical-align: middle !important; color: #441560; font-weight: bold; font-size: 15px;">
+                                                            
+                                                            <!-- Payment type indicator -->
+                                                            <t t-if="payment['type'] == 'pos'">
+                                                                <!-- POS Payment icons -->
+                                                                <t t-set="payment_method" t-value="payment['method']"/>
+                                                                <t t-set="icon_class" t-value="'fa-money'" t-if="payment_method in ['Cash', 'Check', 'Checks', 'Cash or Check']"/>
+                                                                <t t-set="icon_class" t-value="'fa-credit-card-alt'" t-if="payment_method == 'Debit'"/>
+                                                                <t t-set="icon_class" t-value="'fa-cc-amex'" t-if="payment_method == 'American Express'"/>
+                                                                <t t-set="icon_class" t-value="'fa-cc-discover'" t-if="payment_method == 'Discover'"/>
+                                                                <t t-set="icon_class" t-value="'fa-cc-mastercard'" t-if="payment_method == 'Mastercard'"/>
+                                                                <t t-set="icon_class" t-value="'fa-cc-visa'" t-if="payment_method == 'Visa'"/>
+                                                                <t t-set="icon_class" t-value="'fa-bank'" t-if="payment_method in ['First Franklin Financing', 'Fortiva Financing', 'Mariner Financing', 'Synchrony Financing', 'Vernance Financing']"/>
+                                                                <t t-set="icon_class" t-value="'fa-truck'" t-if="payment_method in ['AFF LTO', 'Kafene LTO', 'Koalafi LTO', 'Progressive LTO', 'SNAP LTO']"/>
+                                                                <t t-set="icon_class" t-value="'fa-shopping-cart'" t-if="payment_method == 'Shopify'"/>
+                                                                <i t-if="icon_class" t-attf-class="fa {{icon_class}} fa-lg" style="color: #B48A5F; margin-right: 8px;"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <!-- Invoice payment icon -->
+                                                                <i class="fa fa-file-text-o fa-lg" style="color: #B48A5F; margin-right: 8px;"/>
+                                                            </t>
+                                                            
+                                                            <span t-esc="payment['method']"/>
+                                                            <t t-if="payment.get('amount', 0) &lt; 0">
+                                                                <span class="badge badge-danger ms-2" style="background-color: #dc3545; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">REFUND</span>
+                                                            </t>
+                                                            <t t-if="payment['reference']">
+                                                                <br/><small class="text-muted">Ref: <span t-esc="payment['reference']"/></small>
+                                                            </t>
+                                                        </td>
+                                                        <td class="text-end" style="vertical-align: middle !important; font-weight: bold; font-size: 15px;">
+                                                            <t t-if="payment['amount'] &lt; 0">
+                                                                <span style="color: #dc3545;">
+                                                                    <span t-esc="payment['amount']" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                                </span>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <span style="color: #B48A5F;">
+                                                                    <span t-esc="payment['amount']" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                                </span>
+                                                            </t>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Payment Summary -->
+                                <div class="clearfix">
+                                    <div id="amount_paid" class="row" style="margin-top: 10px;">
+                                        <div t-attf-class="#{'col-4' if report_type != 'html' else 'col-sm-7 col-md-5'} ms-auto">
+                                            <table class="table table-sm table-borderless payment-summary-table" style="border-top: solid 1px #B48A5F;">
+                                                <tbody>
+                                                    <!-- Calculate actual total paid -->
+                                                    <t t-set="total_payments" t-value="0"/>
+                                                    <t t-set="total_refunds" t-value="0"/>
+                                                    <t t-foreach="all_payments" t-as="payment">
+                                                        <t t-if="not payment.get('is_cancelled', False)">
+                                                            <t t-if="payment['amount'] &gt; 0">
+                                                                <t t-set="total_payments" t-value="total_payments + payment['amount']"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t t-set="total_refunds" t-value="total_refunds + abs(payment['amount'])"/>
+                                                            </t>
+                                                        </t>
+                                                    </t>
+                                                    <t t-set="total_paid" t-value="total_payments - total_refunds"/>
+                                                    <t t-set="amount_due" t-value="order_total - total_paid"/>
+                                                    
+                                                    <tr>
+                                                        <td class="text-end" style="vertical-align: middle !important; color: #441560; font-size: 15px; font-weight: 575; padding-right: 0; border: none;">
+                                                            <strong>Total Paid to Date:</strong>
+                                                        </td>
+                                                        <td class="text-end" style="vertical-align: middle !important; color: #441560; font-weight: bold; font-size: 17px; width: 120px; padding-left: 10px; border: none;">
+                                                            <span t-esc="total_paid" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="total-row">
+                                                        <td class="text-end total-label" style="vertical-align: middle !important; color: #441560; padding-right: 0; border: none;">
+                                                            <strong>
+                                                                <t t-if="amount_due &lt; -0.03" class="amount-credit">Customer Credit:</t>
+                                                                <t t-else="">Amount Due:</t>
+                                                            </strong>
+                                                        </td>
+                                                        <td class="text-end total-amount">
+                                                            <t t-if="abs(amount_due) &lt; 0.03">
+                                                                <span class="amount-zero" t-esc="abs(amount_due)" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            </t>
+                                                            <t t-elif="amount_due &lt; 0">
+                                                                <span class="amount-credit">
+                                                                    <span t-esc="abs(amount_due)" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                                </span>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <span class="amount-normal" t-esc="amount_due" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            </t>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment History with Layaway Status -->
+                            <div class="payment-history" style="page-break-inside: avoid; margin: 40px auto; max-width: 500px; border: 1px solid #B48A5F; border-radius: 5px; padding: 15px;">
+                                <h4 class="pay-history" style="color: #441560; font-style: italic; text-align: center; font-weight: 550; margin-bottom: 15px; text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25);">Payment History</h4>
+                                <table class="table table-sm payment-history-table" style="width: 100%; margin: 0;">
+                                    <thead>
+                                        <tr style="border-bottom: solid 2px #B48A5F;">
+                                            <th style="color: #441560; font-weight: bold; text-align: right; padding: 8px 4px;">Payment #</th>
+                                            <th class="text-end" style="color: #441560; font-weight: bold; padding: 8px 4px;">Amount Paid</th>
+                                            <th class="text-end" style="color: #441560; font-weight: bold; padding: 8px 4px;">Running Total</th>
+                                            <th class="text-end" style="color: #441560; font-weight: bold; padding: 8px 4px;">Balance Due</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="running_total" t-value="0"/>
+                                        <t t-set="payment_num" t-value="0"/>
+                                        
+                                        <t t-foreach="all_payments" t-as="payment">
+                                            <t t-if="not payment.get('is_cancelled', False)">
+                                                <t t-set="payment_num" t-value="payment_num + 1"/>
+                                                <t t-set="running_total" t-value="running_total + payment['amount']"/>
+                                                <t t-set="balance" t-value="order_total - running_total"/>
+                                                
+                                                <tr>
+                                                    <td class="text-end" style="vertical-align: middle !important; color: #441560; font-size: 15px; font-style: italic; padding: 5px;">
+                                                        <span t-esc="payment_num"/>
+                                                    </td>
+                                                    <td class="text-end" style="vertical-align: middle !important; font-size: 15px; padding: 5px;">
+                                                        <t t-if="payment['amount'] &lt; 0">
+                                                            <span style="color: #dc3545;">
+                                                                <span t-esc="payment['amount']" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            </span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span style="color: #441560;">
+                                                                <span t-esc="payment['amount']" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            </span>
+                                                        </t>
+                                                    </td>
+                                                    <td class="text-end" style="color: #B48A5F; font-size: 15px; font-weight: bold; padding: 5px;">
+                                                        <span t-esc="running_total" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                    </td>
+                                                    <td class="text-end" style="font-size: 15px; font-weight: 600; padding: 5px;">
+                                                        <t t-if="abs(balance) &lt; 0.03">
+                                                            <span style="color: #28a745;">$ 0.00</span>
+                                                        </t>
+                                                        <t t-elif="balance &lt; 0">
+                                                            <span style="color: #dc3545;">
+                                                                (<span t-esc="abs(balance)" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>)
+                                                            </span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span style="color: #441560;">
+                                                                <span t-esc="balance" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            </span>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        
+                                        <!-- Layaway Status -->
+                                        <tr>
+                                            <td colspan="4" style="padding-top: 10px;">
+                                                <t t-set="actual_balance" t-value="order_total - running_total"/>
+                                                
+                                                <t t-if="abs(actual_balance) &lt; 0.03">
+                                                    <div style="background-color: #B48A5F; border: 1px solid #441560; padding: 10px; border-radius: 5px; margin-top: 10px; text-align: center;">
+                                                        <i class="fa fa-check-circle" style="color: #441560; font-size: 20px;"/>
+                                                        <strong style="color: #441560;">PAID IN FULL</strong>
+                                                    </div>
+                                                </t>
+                                                <t t-elif="actual_balance &lt; -0.03">
+                                                    <div style="background-color: #d1ecf1; border: 1px solid #bee5eb; padding: 10px; border-radius: 5px; margin-top: 10px; text-align: center;">
+                                                        <i class="fa fa-info-circle" style="color: #0c5460; font-size: 20px;"/>
+                                                        <strong style="color: #0c5460;">CUSTOMER CREDIT</strong>
+                                                        <div style="margin-top: 5px;">
+                                                            Credit Balance: <span t-esc="abs(actual_balance)" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="progress_percent" t-value="min(100, max(0, round((running_total / order_total) * 100, 1))) if order_total &gt; 0 else 0"/>
+                                                    <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                                        <div style="margin-bottom: 5px;">
+                                                            <strong style="color: #441560;">Layaway Progress:</strong>
+                                                            <span style="float: right; color: #441560;">
+                                                                <t t-esc="progress_percent"/>% Complete
+                                                            </span>
+                                                        </div>
+                                                        <div style="background-color: #e9ecef; border-radius: 3px; height: 20px;">
+                                                            <div t-attf-style="background-color: #B48A5F; width: {{progress_percent}}%; height: 20px; border-radius: 3px;"/>
+                                                        </div>
+                                                        <div style="margin-top: 8px; text-align: center;">
+                                                            <t t-esc="payment_num"/> payment(s) made
+                                                        </div>
+                                                        <div style="margin-top: 5px; text-align: center; font-size: 12px; color: #6c757d;">
+                                                            Balance: $ <span t-esc="actual_balance" t-options="{'widget': 'monetary', 'display_currency': order_currency}"/>
+                                                            • Please Contact Our Store for Payment Options
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>                    
+                    
+                    <!-- Signature section -->
+                    <div class="row mt-5" style="page-break-inside: avoid;">
+                        <div class="col-8 offset-4">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 60%; padding-right: 8px; padding-left: 10px;">
+                                        <div style="border-bottom: 1.5px solid #441560; height: 30px;"/>
+                                        <p style="color: #441560; font-weight: bold; margin-bottom: 3px;">Customer Signature</p>
+                                    </td>
+                                    <td style="width: 40%; padding-right: 8px; padding-left: 10px;">
+                                        <div style="border-bottom: 1.5px solid #441560; height: 30px;"/>
+                                        <p style="color: #441560; font-weight: bold; margin-bottom: 3px;">Date</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </xpath>
+</data>
